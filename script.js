@@ -92,9 +92,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Typewriter for hero roles
   const roles = [
     "Data Analyst",
-    "Data Modeller",
-    "Systems Analyst",
-    "Web Developer"
+    "Data Officer",
+    "Systems Analyst"
   ];
 
   const typeTarget = document.getElementById('typewriter-role');
