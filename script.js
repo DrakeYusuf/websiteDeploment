@@ -30,60 +30,24 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
-  // Form validation and submission
+  // Form validation, then hand the message to the visitor's email app
   const contactForm = document.getElementById('contactForm');
-  const spinner = document.querySelector('.spinner');
-  const successMessage = document.querySelector('.success-message');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', async function(e) {
+    contactForm.addEventListener('submit', function(e) {
       e.preventDefault();
 
-      // Check form validity
       if (!this.checkValidity()) {
-        e.stopPropagation();
         this.classList.add('was-validated');
         return;
       }
 
-      // Show loading spinner
-      spinner.style.display = 'block';
-      const submitButton = this.querySelector('button[type="submit"]');
-      submitButton.disabled = true;
-
-      // Get form data
-      const formData = {
-        name: document.getElementById('name').value,
-        email: document.getElementById('email').value,
-        message: document.getElementById('message').value
-      };
-
-      try {
-        // Simulate form submission (replace with actual API endpoint)
-        await new Promise(resolve => setTimeout(resolve, 1500));
-
-        // Show success message
-        successMessage.style.display = 'block';
-        successMessage.textContent = 'Message sent successfully!';
-        this.reset();
-        this.classList.remove('was-validated');
-
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          successMessage.style.display = 'none';
-        }, 5000);
-
-      } catch (error) {
-        console.error('Error:', error);
-        successMessage.style.display = 'block';
-        successMessage.style.backgroundColor = '#f8d7da';
-        successMessage.style.color = '#721c24';
-        successMessage.textContent = 'Error sending message. Please try again.';
-      } finally {
-        // Hide loading spinner and enable submit button
-        spinner.style.display = 'none';
-        submitButton.disabled = false;
-      }
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      const subject = encodeURIComponent('Portfolio message from ' + name);
+      const body = encodeURIComponent(message + '\n\n' + name + '\n' + email);
+      window.location.href = 'mailto:drakeyusuf006@gmail.com?subject=' + subject + '&body=' + body;
     });
   }
 
@@ -128,9 +92,9 @@ document.addEventListener('DOMContentLoaded', function() {
   // Typewriter for hero roles
   const roles = [
     "Data Analyst",
-    "SEO Analyst",
-    "Web Developer",
-    "Graphics Designer"
+    "Data Modeller",
+    "Systems Analyst",
+    "Web Developer"
   ];
 
   const typeTarget = document.getElementById('typewriter-role');
