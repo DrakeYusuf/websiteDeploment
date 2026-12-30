@@ -160,3 +160,33 @@ if ('IntersectionObserver' in window) {
     section.classList.add('visible');
   });
 }
+
+// Fill the proficiency meters and count up when they scroll into view
+(function () {
+  const meters = document.querySelectorAll('.meter');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const fill = entry.target.querySelector('.meter-fill');
+      const value = entry.target.querySelector('.meter-value');
+      const target = Number(entry.target.querySelector('.meter-track').getAttribute('aria-valuenow'));
+      fill.style.width = target + '%';
+      const start = performance.now();
+      (function count(now) {
+        const progress = Math.max(0, Math.min((now - start) / 1400, 1));
+        value.textContent = Math.round(target * progress);
+        if (progress < 1) requestAnimationFrame(count);
+      })(start);
+    });
+  }, { threshold: 0.6 });
+
+  meters.forEach(function (meter) {
+    meter.querySelector('.meter-fill').style.width = '0';
+    meter.querySelector('.meter-value').textContent = '0';
+    observer.observe(meter);
+  });
+})();
