@@ -651,11 +651,13 @@ section.visible {
 
 
 
-.skill-chip {
-  margin: 8px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #111827;
+.skill-item {
+  width: 110px;
+  margin: 0;
+  text-align: center;
+}
+
+.skill-item figcaption {
   color: #e5e7eb;
-  border: 1px solid #7ad7f0;
+  font-size: 0.9rem;
 }
