@@ -55,9 +55,9 @@
 </head>
 <body>
   <!-- Navigation Menu -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <nav class="navbar navbar-expand-xl navbar-dark bg-dark">
     <div class="container">
-      <a class="navbar-brand" href="#">Drake Yusuf Lwembawo</a>
+      <a class="navbar-brand" href="#home">Drake Yusuf Lwembawo</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -386,42 +386,43 @@
   <section id="contact" class="py-5">
     <div class="container">
       <h2 class="text-center mb-4">Contact Me</h2>
-      <form id="contactForm" name="contact" class="needs-validation" novalidate>
+      <form id="contactForm" name="contact" class="needs-validation contact-form" novalidate>
         <div class="mb-3">
+          <label for="name" class="visually-hidden">Your Name</label>
           <input type="text" class="form-control" id="name" name="name" placeholder="Your Name" required>
           <div class="invalid-feedback">Please enter your name.</div>
         </div>
         <div class="mb-3">
+          <label for="email" class="visually-hidden">Your Email</label>
           <input type="email" class="form-control" id="email" name="email" placeholder="Your Email" required>
           <div class="invalid-feedback">Please enter a valid email address.</div>
         </div>
         <div class="mb-3">
+          <label for="message" class="visually-hidden">Your Message</label>
           <textarea class="form-control" id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
           <div class="invalid-feedback">Please enter your message.</div>
         </div>
-        <button type="submit" class="btn btn-primary">Send Message</button>
+        <button type="submit" class="btn btn-primary d-block mx-auto">Send Message</button>
         <p class="small text-center mt-2 mb-0">This opens your email app with the message ready to send.</p>
-        <div class="spinner mx-auto mt-3"></div>
-        <div class="success-message"></div>
       </form>
       <div class="wrapper">
         <div class="button">
             <div class="icon">
-                <a href="https://www.facebook.com/drey.drake.73/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.facebook.com/drey.drake.73/" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">
                     <i class="fa fa-facebook"></i>
                 </a>
             </div>
         </div>
         <div class="button">
             <div class="icon">
-                <a href="https://www.linkedin.com/in/drake-yusuf-lwembawo-541a94354/" target="_blank" rel="noopener noreferrer">
+                <a href="https://www.linkedin.com/in/drake-yusuf-lwembawo-541a94354/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
                     <i class="fa fa-linkedin"></i>
                 </a>
             </div>
         </div>
         <div class="button">
     <div class="icon">
-        <a href="https://x.com/drakeeyusuf" target="_blank" rel="noopener noreferrer" class="x-link">
+        <a href="https://x.com/drakeeyusuf" aria-label="X" title="X" target="_blank" rel="noopener noreferrer" class="x-link">
             <span class="x-icon" aria-hidden="true">X</span>
         </a>
     </div>
@@ -429,7 +430,7 @@
 
        <div class="button">
   <div class="icon">
-    <a href="https://github.com/DrakeYusuf" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/DrakeYusuf" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
       <i class="fa fa-github" aria-hidden="true"></i>
     </a>
   </div>
@@ -439,17 +440,15 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-dark text-white text-center py-3">
-  <p class="mb-1">
-    <i class="fa fa-phone me-2" aria-hidden="true"></i>
-    <a href="tel:+256760584204" class="footer-contact">+256 760 584 204</a>
-  </p>
-  <p class="mb-2">
-    <i class="fa fa-envelope me-2" aria-hidden="true"></i>
-    <a href="mailto:drakeyusuf006@gmail.com" class="footer-contact">drakeyusuf006@gmail.com</a>
-  </p>
-  <p class="mb-0">&copy; 2026 Drake Yusuf Lwembawo. All rights reserved.</p>
-</footer>
+  <footer class="site-footer text-center py-4">
+    <ul class="footer-list">
+      <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:+256760584204">+256 760 584 204</a></li>
+      <li><i class="fa fa-envelope" aria-hidden="true"></i><a href="mailto:drakeyusuf006@gmail.com">drakeyusuf006@gmail.com</a></li>
+      <li><i class="fa fa-map-marker" aria-hidden="true"></i><span>Kampala, Uganda</span></li>
+    </ul>
+    <p class="mb-2">&copy; <span id="year">2026</span> Drake Yusuf Lwembawo. All rights reserved.</p>
+    <a href="#home" class="footer-top">Back to top &uarr;</a>
+  </footer>
 
 
   <!-- Bootstrap JS -->

@@ -190,3 +190,22 @@ if ('IntersectionObserver' in window) {
     observer.observe(meter);
   });
 })();
+
+// Keep the footer year current and close the phone menu after a link is chosen
+(function () {
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  const menu = document.getElementById('navbarNav');
+  document.querySelectorAll('#navbarNav .nav-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!menu.classList.contains('show')) return;
+      // Closing the menu moves the page up, so scroll again once it has closed
+      menu.addEventListener('hidden.bs.collapse', function () {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, { once: true });
+      bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+})();
