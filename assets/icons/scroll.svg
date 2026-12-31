@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72">
-  <g transform="rotate(-18 48 34)">
-    <rect x="10" y="22" width="74" height="24" fill="#f6ead0" stroke="#b99b66" stroke-width="2"/>
-    <ellipse cx="84" cy="34" rx="6" ry="12" fill="#e4d0a5" stroke="#b99b66" stroke-width="2"/>
-    <path d="M84 29a3 5 0 1 1-1 9" fill="none" stroke="#b99b66" stroke-width="1.5"/>
-    <ellipse cx="10" cy="34" rx="6" ry="12" fill="#f6ead0" stroke="#b99b66" stroke-width="2"/>
-    <rect x="42" y="21" width="10" height="26" fill="#d62839"/>
-    <path d="M45 45 35 64l8-3 4 7 4-22zM50 45l12 17-9-1-2 8-6-23z" fill="#d62839"/>
-    <circle cx="47" cy="46" r="5" fill="#a71d2a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" fill="#5ad1ee">
+  <mask id="m">
+    <rect width="64" height="48" fill="#fff"/>
+    <ellipse cx="8" cy="18" rx="2.5" ry="5" fill="#000"/>
+    <path d="M27 6h2v24h-2zM39 6h2v24h-2z" fill="#000"/>
+  </mask>
+  <g mask="url(#m)">
+    <rect x="8" y="8" width="48" height="20"/>
+    <ellipse cx="8" cy="18" rx="6" ry="10"/>
+    <ellipse cx="56" cy="18" rx="6" ry="10"/>
   </g>
+  <path d="M29 28l-7 16 6-2 3 5 4-17zM39 28l7 16-6-2-3 5-4-17z"/>
+  <circle cx="34" cy="29" r="4"/>
 </svg>

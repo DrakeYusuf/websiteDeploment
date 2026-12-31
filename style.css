@@ -850,3 +850,5 @@ section.visible {
 .btn-light { background: #5ad1ee; border-color: #5ad1ee; color: #071426; }
 .btn-light:hover, .btn-light:focus { background: #8adff3; border-color: #8adff3; color: #071426; }
 .profile-img { border-color: #5ad1ee !important; }
+
+.edu-icon img { height: 40px; }
