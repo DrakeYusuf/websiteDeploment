@@ -287,3 +287,25 @@ if ('IntersectionObserver' in window) {
   }
   frame = requestAnimationFrame(step);
 })();
+
+// Fade cards and headings in as they are scrolled to
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, order) {
+      const item = entry.target;
+      observer.unobserve(item);
+      setTimeout(function () {
+        item.classList.add('reveal-in');
+        // Hand the element back to its normal hover styles afterwards
+        setTimeout(function () { item.classList.remove('reveal', 'reveal-in'); }, 700);
+      }, order * 100);
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('section:not(#home) h2, .skills-section h3, .skill-item, .skill-card, .cert-list li, .project-row, #about p').forEach(function (item) {
+    item.classList.add('reveal');
+    observer.observe(item);
+  });
+})();
