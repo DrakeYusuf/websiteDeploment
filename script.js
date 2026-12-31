@@ -209,3 +209,81 @@ if ('IntersectionObserver' in window) {
     });
   });
 })();
+
+// Drifting data network behind the home section
+(function () {
+  const canvas = document.getElementById('hero-network');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const hero = canvas.parentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = { x: -999, y: -999 };
+  let dots = [], width = 0, height = 0, frame = null, visible = true;
+
+  function resize() {
+    const ratio = window.devicePixelRatio || 1;
+    width = hero.clientWidth;
+    height = hero.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(80, Math.round(width * height / 14000));
+    dots = Array.from({ length: count }, function () {
+      return { x: Math.random() * width, y: Math.random() * height,
+               vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35 };
+    });
+    draw();
+  }
+
+  function line(a, b, reach, strength) {
+    const distance = Math.hypot(a.x - b.x, a.y - b.y);
+    if (distance > reach) return;
+    ctx.strokeStyle = 'rgba(90, 209, 238,' + (1 - distance / reach) * strength + ')';
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    dots.forEach(function (dot, i) {
+      for (let j = i + 1; j < dots.length; j++) line(dot, dots[j], 130, 0.25);
+      line(dot, mouse, 170, 0.6);
+      ctx.fillStyle = 'rgba(90, 209, 238, 0.55)';
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function step() {
+    dots.forEach(function (dot) {
+      dot.x += dot.vx;
+      dot.y += dot.vy;
+      if (dot.x < 0 || dot.x > width) dot.vx *= -1;
+      if (dot.y < 0 || dot.y > height) dot.vy *= -1;
+    });
+    draw();
+    frame = visible ? requestAnimationFrame(step) : null;
+  }
+
+  hero.addEventListener('pointermove', function (e) {
+    const box = hero.getBoundingClientRect();
+    mouse.x = e.clientX - box.left;
+    mouse.y = e.clientY - box.top;
+  });
+  hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -999; });
+  window.addEventListener('resize', resize);
+  resize();
+
+  if (still) return;
+  // Pause the animation while the section is off screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (visible && !frame) frame = requestAnimationFrame(step);
+    }).observe(hero);
+  }
+  frame = requestAnimationFrame(step);
+})();
