@@ -981,3 +981,20 @@ section:not(#home) h2::after {
   translate: 0 0;
   transition: opacity 0.6s ease, translate 0.6s ease;
 }
+
+/* One cyan-and-black backdrop behind every section, matching Home */
+body { background: #0d1112 !important; }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 30%, rgba(90, 209, 238, 0.16), transparent 45%);
+}
+
+section,
+section#home,
+section#collaborators { background: transparent !important; }
+.hero-section::before { display: none; }
