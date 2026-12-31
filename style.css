@@ -998,3 +998,22 @@ section,
 section#home,
 section#collaborators { background: transparent !important; }
 .hero-section::before { display: none; }
+
+/* No boxes around text */
+.skill-card,
+.skill-card:hover,
+#portfolio .skill-card,
+.project-row,
+.project-row:hover,
+.cert-list li,
+.cert-list li:hover {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.skill-card:hover,
+.project-row:hover,
+.cert-list li:hover { transform: none; }
+
+.project-row { padding: 1rem 0; margin-bottom: 2.5rem; }
